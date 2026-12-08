@@ -2,7 +2,7 @@ var WinIBWPlugins = typeof WinIBWPlugins === 'undefined' ? [] : WinIBWPlugins;
 
 WinIBWPlugins.push({
     id: 'zdb',
-    requires: [{ id: 'misc' }, { id: 'notify' }, { id: 'o' }],
+    requires: [{ id: 'misc' }, { id: 'notify' }, { id: 'o' }, { id: 'set' }],
     isReady: function () {
         return typeof ZDB !== 'undefined' && ZDB !== null &&
             typeof ZDB.getZDB === 'function' &&
