@@ -66,3 +66,7 @@ prefs.presentation.syntaxColor.PA.regexFormatPair = (.+?)(?:<[bB][rR]>) @@@@@@@@
 
 
 prefs.editscreen.syntaxColor.D.regexFormatPair = (!\d{8,10}(\d|x|X)!) @@@@@@@@@@ #0000FF
+
+# Display rules for external links
+prefs.presentation.syntaxColor.DA.regexFormatPair = <a href="\?<a target=\x5c"_blank\x5c" href=\x5c"(?:http://)?(https?://[^"\x5c]+)\x5c">(?:</a>">)? @@@@@@@@@@ <a target="_blank" href="$1">
+prefs.presentation.syntaxColor.PA.regexFormatPair = <a href="\?<a target=\x5c"_blank\x5c" href=\x5c"(?:http://)?(https?://[^"\x5c]+)\x5c">(?:</a>">)? @@@@@@@@@@ <a target="_blank" href="$1">
