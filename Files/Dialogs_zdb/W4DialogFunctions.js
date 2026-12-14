@@ -13,6 +13,11 @@ const isValidString = (data) => typeof data === 'string' && data !== "";
 const isString = (data) => typeof data === 'string';
 
 /**
+ * Checks if data is an integer within the range of a 32-bit int (as used for preferences in WinIBW4)
+ */
+const isInt32 = (data) => Number.isInteger(data) && data >= -2147483648 && data <= 2147483647;
+
+/**
  * Executes a script with automatic form data collection and returns a Promise
  */
 const executeScript = (scriptName) => {
@@ -95,7 +100,8 @@ const executeScript = (scriptName) => {
 const W4DialogFunctionCollection = ["CloseDialog",
                                     "ExeScript",
                                     "GetFullTableContent",
-                                    "GetProfileValue",
+                                    "GetProfileNumberValue",
+                                    "GetProfileStringValue",
                                     "GetTableFileNameList",
                                     "GetValueOfVariable",
                                     "NumCode",
@@ -103,7 +109,8 @@ const W4DialogFunctionCollection = ["CloseDialog",
                                     "TableData",
                                     "TransliterateData",
                                     "PutVar",
-                                    "WriteProfileValue"];
+                                    "WriteProfileNumberValue",
+                                    "WriteProfileStringValue"];
 
 window.W4DialogAPI = {};
 
@@ -286,20 +293,21 @@ const getValueOfVariable = (variableName) => {
  *
  * @param {string} section - The section name for the preference (must be non-empty string)
  * @param {string} entry - The entry name within the section (must be non-empty string)
- * @param {number} value - The integer value to store (NaN values will be converted to 0)
+ * @param {number} value - The integer value to store, between -2147483648 and 2147483647 (NaN values will be converted to 0)
  * @returns {Promise<boolean>} A Promise that resolves with true on success, or rejects with an Error on failure
- * @throws {Error} Throws "Invalid parameters" when section/entry are invalid or value is not a number
+ * @throws {Error} Throws "Invalid parameters" when section/entry are invalid or value is neither NaN nor an integer between -2147483648 and 2147483647
  * @throws {Error} Throws "writeProfileInt failed" when the preference write operation fails
  */
 const writeProfileInt = (section, entry, value) => {
-    if (!isValidString(section) || !isValidString(entry) || typeof value !== 'number') {
+    if (!isValidString(section) || !isValidString(entry) ||
+        typeof value !== 'number' || (!isNaN(value) && !isInt32(value))) {
         return Promise.reject(new Error(`Error: incorrect parameters '${section}', '${entry}', '${value}' at calling 'writeProfileInt' in the dialog`));        
     }
 
     const normalizedValue = isNaN(value) ? 0 : value;
 
     return new Promise((resolve, reject) => {
-        W4DialogAPI.WriteProfileValue(section, entry, normalizedValue, (result) => {
+        W4DialogAPI.WriteProfileNumberValue(section, entry, normalizedValue, (result) => {
             result ? resolve(result) : reject(new Error("writeProfileInt failed"));
         });
     });
@@ -313,18 +321,21 @@ const writeProfileInt = (section, entry, value) => {
  * 
  * @param {string} section - The section name for the preference (must be non-empty string)
  * @param {string} entry - The entry name within the section (must be non-empty string)
- * @param {number} defaultValue - The default value to return if preference not found (must be a number)
+ * @param {number} defaultValue - The default value to return if preference not found (must be an integer between -2147483648 and 2147483647)
  * @returns {Promise<number>} A Promise that resolves with the preference value or defaultValue
- * @throws {Error} Throws "Invalid parameters" when section/entry are invalid or defaultValue is string/boolean
+ * @throws {Error} Throws "Invalid parameters" when section/entry are invalid or defaultValue is not an integer
  */
 const getProfileInt = (section, entry, defaultValue) => {
-    if (!isValidString(section) || !isValidString(entry) ||
-        typeof defaultValue !== 'number' || isNaN(defaultValue)) {
+    if (!isValidString(section) || !isValidString(entry) || !isInt32(defaultValue)) {
         return Promise.reject(new Error(`Error: incorrect parameters '${section}', '${entry}', '${defaultValue}' at calling 'getProfileInt' in the dialog`));
     }
 
+    // WinIBW4 sends the int result as a string, or false on failure
     return new Promise((resolve) => {
-        W4DialogAPI.GetProfileValue(section, entry, defaultValue, (result) => resolve(result ?? defaultValue));
+        W4DialogAPI.GetProfileNumberValue(section, entry, defaultValue, (result) => {
+            const value = Number.parseInt(result, 10);
+            resolve(Number.isNaN(value) ? defaultValue : value);
+        });
     });
 };
 
@@ -348,7 +359,7 @@ const writeProfileString = (section, entry, value) => {
     }
 
     return new Promise((resolve, reject) => {
-        W4DialogAPI.WriteProfileValue(section, entry, value, (result) => {
+        W4DialogAPI.WriteProfileStringValue(section, entry, value, (result) => {
             result ? resolve(result) : reject(new Error("writeProfileString failed"));
         });
     });
@@ -372,7 +383,7 @@ const getProfileString = (section, entry, defaultValue) => {
     }
 
     return new Promise((resolve) => {
-        W4DialogAPI.GetProfileValue(section, entry, defaultValue, (result) => resolve(result ?? defaultValue));
+        W4DialogAPI.GetProfileStringValue(section, entry, defaultValue, (result) => resolve(result ?? defaultValue));
     });
 };
 
