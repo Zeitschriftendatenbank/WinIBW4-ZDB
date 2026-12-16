@@ -9,11 +9,12 @@
 <MenuItem>zdb_Erscheinungsverlauf() QQ 1 QQ Maske 4024 QQ </MenuItem>
 <MenuItem>zdb_MailboxsatzAnlegen() QQ 1 QQ Mailboxsatz anlegen QQ </MenuItem>
 <MenuItem>zdb_Feld7120() QQ 1 QQ Feld 7120 QQ </MenuItem>
+<MenuItem>zdb_HoleIDN() QQ 1 QQ Hole IDN QQ </MenuItem>
 <MenuItem>------------------------------</MenuItem>
 <MenuItem>zdb_Datensatzkopie() QQ 1 QQ Datensatzkopie QQ </MenuItem>
 <MenuItem>zdb_Digitalisierung() QQ 1 QQ Digitalisierung QQ </MenuItem>
 <MenuItem>zdb_Parallelausgabe() QQ 1 QQ Parallelausgabe QQ </MenuItem>
-<MenuItem>zdb_EZB() QQ 1 QQ ZDB2EZB QQ </MenuItem>
+<MenuItem>zdb_EZB() QQ 1 QQ EZB QQ </MenuItem>
 <MenuItem>------------------------------</MenuItem>
 <MenuItem>===============&gt;&gt;&gt;.Voreinstellungen</MenuItem>
 <MenuItem>zdb_BibliothekDefinieren() QQ 1 QQ IDN der eigenen Bibliothek QQ </MenuItem>
@@ -38,10 +39,10 @@
 <Position>5</Position>
 <Label>Werkzeuge</Label>
 <MenuItems>
-<MenuItem>sucheErsetzeDialog() QQ 1 QQ sucheErsetze QQ </MenuItem>
-<MenuItem>ppnListe() QQ 1 QQ PPN-Liste erstellen QQ </MenuItem>
-<MenuItem>kommandoBox() QQ 1 QQ Kommandobox QQ </MenuItem>
-<MenuItem>recherchestapel() QQ 1 QQ rechercheStapel QQ </MenuItem>
+<MenuItem>ppnListe() QQ 1 QQ IDN-Liste erstellen QQ </MenuItem>
+<MenuItem>zdb_idListe() QQ 1 QQ ZDB-ID-Liste erstellen QQ </MenuItem>
+<MenuItem>zdb_AutomatischeSuchBox() QQ 1 QQ Suchbox QQ </MenuItem> -->
+<!-- <MenuItem>recherchestapel() QQ 1 QQ rechercheStapel QQ </MenuItem> -->
 <MenuItem>WinIBW4Handbuch() QQ 1 QQ WinIBW 4 Handbuch QQ </MenuItem>
 <MenuItem>excelTabelle() QQ 1 QQ CSV-Liste Download QQ </MenuItem>
 </MenuItems>

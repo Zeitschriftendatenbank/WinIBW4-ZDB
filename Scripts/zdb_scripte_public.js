@@ -15,7 +15,13 @@ function zdb_openZDBWebsite(){
 }
 
 function zdb_openGithubScripte(){
+        
+    
+    var status = getPluginStatusList();
+    // Sende die Daten an die WebView2-Seite
+    activeWindow.executeScript("window.chrome.webview.postMessage(" + JSON.stringify(status) + ")");
     shellExecute('https://zeitschriftendatenbank.github.io/WinIBW4-Scripte/index.html', 'open', '');
+
 }
 
 function zdb_openWinibwInfo() {
@@ -59,8 +65,6 @@ function zdb_idListe() {
             "Zwischenspeicher geschrieben. \nSie können die ZDB-IDs jetzt mit dem Shortcut Strg+v " +
             "in eine Datei einfügen.", "message-icon");
 }
-
-
 
 
 
