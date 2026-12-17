@@ -20,6 +20,9 @@ function zdb_DigiConfig() {
     showDialog('ProfD\\Dialogs_zdb\\ZDB_dialogDigitalisierungConfig.html', 200, 200, 600, 500, 'Digitalisierungs-Config');
 }
 
+function zdb_openW4PlugIns(){
+    showDialog('ProfD\\Dialogs_zdb\\ZDB_dialogPlugIns.html', 100, 100, 1000, 800, 'WinIBW4-PlugIns');
+}
 
 /**
  * Read the contents of a file (line by line) and send the resulting text to a dialog.
@@ -164,3 +167,46 @@ function __zdb_paste4024(o) {
     return true;
 }
 
+
+function __zdbTestPluginStatus() {
+    if (typeof getPluginStatusList !== 'function') {
+        utility.sentDataToDialog('Fehler: getPluginStatusList ist nicht geladen.');
+        return;
+    }
+    var status = getPluginStatusList();
+    if (Object.prototype.toString.call(status) !== '[object Array]') {
+        utility.sentDataToDialog('Fehler: Das Plug-in-Register ist ungültig.');
+        return;
+    }
+    utility.sentDataToDialog('Abfrage erfolgreich: ' + status.length + ' Plug-in(s) registriert.');
+}
+
+function __zdbGetPluginStatuses() {
+    if (typeof getPluginStatusList !== 'function') {
+        utility.sentDataToDialog('E|getPluginStatusList ist nicht geladen.');
+        return;
+    }
+    var status = getPluginStatusList();
+    if (Object.prototype.toString.call(status) !== '[object Array]') {
+        utility.sentDataToDialog('E|Das Plug-in-Register ist ungültig.');
+        return;
+    }
+    var entries = [];
+    var i, plugin, ready;
+    for (i = 0; i < status.length; i++) {
+        plugin = status[i];
+        if (!plugin || typeof plugin.id !== 'string' || plugin.id === '') {
+            utility.sentDataToDialog('E|Ein Plug-in-Status ist ungültig.');
+            return;
+        }
+        if (plugin.installed === true) ready = '1';
+        else if (plugin.installed === false) ready = '0';
+        else if (plugin.installed === null) ready = 'u';
+        else {
+            utility.sentDataToDialog('E|Der Status für ' + plugin.id + ' ist ungültig.');
+            return;
+        }
+        entries.push(encodeURIComponent(plugin.id) + '=' + ready);
+    }
+    utility.sentDataToDialog('P|' + entries.join('&'));
+}
