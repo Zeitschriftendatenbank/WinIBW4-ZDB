@@ -42,8 +42,9 @@
 <MenuItem>ppnListe() QQ 1 QQ IDN-Liste erstellen QQ </MenuItem>
 <MenuItem>zdb_idListe() QQ 1 QQ ZDB-ID-Liste erstellen QQ </MenuItem>
 <MenuItem>zdb_AutomatischeSuchBox() QQ 1 QQ Suchbox QQ </MenuItem>
-<MenuItem>WinIBW4Handbuch() QQ 1 QQ WinIBW 4 Handbuch QQ </MenuItem>
 <MenuItem>excelTabelle() QQ 1 QQ CSV-Liste Download QQ </MenuItem>
+<MenuItem>zdb_openW4PlugIns() QQ 1 QQ WinIBW4 PlugIns QQ </MenuItem>
+<MenuItem>WinIBW4Handbuch() QQ 1 QQ WinIBW4 Handbuch QQ </MenuItem>
 </MenuItems>
 </ScriptMenu>
 </ScriptMenus>
